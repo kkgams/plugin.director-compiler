@@ -10,6 +10,18 @@ The component exports `gams:director-compiler/director-compiler@1.0.0` with `com
 
 The raw component embeds the complete `LICENSE` and `NOTICE` texts as `gams.license` and `gams.notice`. Preserve these sections when redistributing. GitHub assets and the existing `ghcr.io/kkgams/gams/director-compiler:<numeric-version>` distribution remain independent of the interface version.
 
+## Neovim
+
+The [Neovim runtime files](editors/nvim/) add filetype detection and syntax
+highlighting for `.director`. To try them from this checkout, run:
+
+```sh
+nvim --cmd 'set runtimepath^=./editors/nvim' path/to/file.director
+```
+
+For a permanent install, add the absolute `editors/nvim` path to your
+`runtimepath` or copy its `ftdetect/` and `syntax/` files into your Neovim config.
+
 ## Development
 
 Install Nix, then run native commands with `nix develop --command make <target>`. Odin, WASI SDK, binding tools, Rust/Wasmtime and dependency-free Node are pinned by the flake and Cargo lockfile.
